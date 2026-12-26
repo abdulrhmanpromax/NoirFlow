@@ -1,5 +1,14 @@
 # NoirFlow
 
+## Direct Downloads / التحميل المباشر
+
+| Browser / المتصفح | Download / الرابط المباشر | Quick Install / التثبيت السريع |
+| :--- | :--- | :--- |
+| **Chrome, Dia, Edge, Brave, Opera, Vivaldi** | [NoirFlow-chromium.zip](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-chromium.zip) | Unzip → `chrome://extensions` → Developer mode → **Load unpacked** |
+| **Firefox (Desktop 140+ / Android 142+)** | [NoirFlow-firefox.zip](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-firefox.zip) | Unzip → `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → `manifest.json` |
+| **Safari (macOS)** | [NoirFlow-macOS.zip](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-macOS.zip) | Unzip → move to `/Applications/` → `xattr -cr /Applications/NoirFlow.app` → Allow Unsigned Extensions |
+
+
 A zero-dependency, privacy-first **cross-browser Manifest V3 Web Extension** built from a single shared `extension/` source tree for **Chromium browsers** (Chrome, Dia, Edge, Brave, Opera, Vivaldi), **Mozilla Firefox** (Desktop 140+ & Android 142+), and **Apple Safari** (macOS), with full **English (LTR)** and **Arabic (RTL)** localization.
 
 ## Features
