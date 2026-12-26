@@ -87,10 +87,12 @@ To sign the Safari app with your own Apple ID / Personal Team:
 - `scripts/build-safari.sh` — macOS Safari converter & headless Xcode builder
 - `scripts/verify.mjs` — Automated verification suite & cross-browser manifest/ZIP checks
 - `tests/test-bench.html` — Local verification page for dark mode edge cases
+- `PRIVACY.md` — Bilingual (EN/AR) privacy policy
+- `docs/STORE_SUBMISSION.md` — Copy-paste submission guide for Edge Partner Center & Firefox AMO
 
-## License
+## Privacy & License
 
-Released under the [MIT License](LICENSE).
+Read the [Privacy Policy](PRIVACY.md) (English & العربية). Released under the [MIT License](LICENSE).
 
 ---
 
