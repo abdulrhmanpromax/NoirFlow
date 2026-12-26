@@ -6,6 +6,10 @@
 (function () {
   'use strict';
 
+  if (typeof globalThis !== 'undefined' && !globalThis.browser && globalThis.chrome) {
+    globalThis.browser = globalThis.chrome;
+  }
+
   const Config = window.NoirFlowConfig;
   const I18n = window.NoirFlowI18n;
   const Color = window.NoirFlowColor;
@@ -179,7 +183,7 @@
     els.sitesCountBadge.textContent = String(allHosts.length);
 
     const filtered = query ? allHosts.filter((h) => h.includes(query)) : allHosts;
-    els.sitesTableBody.innerHTML = '';
+    els.sitesTableBody.replaceChildren();
 
     if (filtered.length === 0) {
       els.sitesEmptyState.hidden = false;

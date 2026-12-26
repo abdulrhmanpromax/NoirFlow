@@ -6,6 +6,10 @@
 (function (root) {
   'use strict';
 
+  if (typeof globalThis !== 'undefined' && !globalThis.browser && globalThis.chrome) {
+    globalThis.browser = globalThis.chrome;
+  }
+
   if (root.NoirFlowConfig) return;
 
   const APP_CONFIG = {
@@ -256,7 +260,15 @@
       lower.startsWith('safari-web-extension:') ||
       lower.startsWith('webkit:') ||
       lower.startsWith('chrome:') ||
+      lower.startsWith('chrome-extension:') ||
+      lower.startsWith('moz-extension:') ||
       lower.startsWith('edge:') ||
+      lower.startsWith('brave:') ||
+      lower.startsWith('opera:') ||
+      lower.startsWith('vivaldi:') ||
+      lower.startsWith('view-source:') ||
+      lower.startsWith('devtools:') ||
+      lower.startsWith('resource:') ||
       lower.startsWith('javascript:') ||
       lower.startsWith('data:') ||
       lower.startsWith('blob:') ||

@@ -332,6 +332,179 @@ for (const sf of swiftFiles) {
   }
 }
 
+// 9. Cross-browser build script syntax check
+console.log('\n[9] Cross-Browser Build Script & Dist Package Checks');
+try {
+  execFileSync(process.execPath, ['--check', path.join(ROOT, 'scripts/build-browsers.mjs')], { stdio: 'pipe' });
+  pass('Syntax OK: scripts/build-browsers.mjs');
+} catch (err) {
+  fail(`Syntax error in scripts/build-browsers.mjs: ${err.stderr ? err.stderr.toString().trim() : err.message}`);
+}
+
+// Check `globalThis.browser` compatibility alias presence in core scripts
+for (const rel of [
+  'extension/shared/config.js',
+  'extension/background/service-worker.js',
+  'extension/popup/popup.js',
+  'extension/options/options.js'
+]) {
+  const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  if (src.includes('globalThis.browser') && src.includes('globalThis.chrome')) {
+    pass(`Browser namespace alias present: ${rel}`);
+  } else {
+    fail(`Missing globalThis.browser alias: ${rel}`);
+  }
+}
+
+// Ensure zero dynamic innerHTML assignments across popup, options, and content scripts
+for (const relDir of ['extension/popup', 'extension/options', 'extension/content', 'extension/background', 'extension/shared']) {
+  for (const file of collectFiles(path.join(ROOT, relDir), ['.js'])) {
+    const src = fs.readFileSync(file, 'utf8');
+    if (/\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write)\b/.test(src)) {
+      fail(`Unsafe HTML sink detected in ${path.relative(ROOT, file)}`);
+    }
+  }
+}
+pass('Zero innerHTML / outerHTML / insertAdjacentHTML / document.write sinks in extension/');
+
+function listZipEntries(zipPath) {
+  const buf = fs.readFileSync(zipPath);
+  // Locate End of Central Directory record (EOCD)
+  let eocdOffset = -1;
+  const minOffset = Math.max(0, buf.length - 65557);
+  for (let i = buf.length - 22; i >= minOffset; i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset === -1) {
+    throw new Error('ZIP EOCD signature not found');
+  }
+  const totalEntries = buf.readUInt16LE(eocdOffset + 10);
+  const cdOffset = buf.readUInt32LE(eocdOffset + 16);
+  const entries = [];
+  let cursor = cdOffset;
+  for (let i = 0; i < totalEntries; i++) {
+    if (buf.readUInt32LE(cursor) !== 0x02014b50) {
+      throw new Error('Invalid ZIP central directory header');
+    }
+    const nameLen = buf.readUInt16LE(cursor + 28);
+    const extraLen = buf.readUInt16LE(cursor + 30);
+    const commentLen = buf.readUInt16LE(cursor + 32);
+    const name = buf.subarray(cursor + 46, cursor + 46 + nameLen).toString('utf8');
+    entries.push(name);
+    cursor += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+
+const requireDist = process.argv.includes('--require-dist');
+const chromiumManifestPath = path.join(ROOT, 'dist/chromium/manifest.json');
+const firefoxManifestPath = path.join(ROOT, 'dist/firefox/manifest.json');
+const chromiumZipPath = path.join(ROOT, 'dist/NoirFlow-chromium.zip');
+const firefoxZipPath = path.join(ROOT, 'dist/NoirFlow-firefox.zip');
+const hasAnyDist =
+  fs.existsSync(chromiumManifestPath) ||
+  fs.existsSync(firefoxManifestPath) ||
+  fs.existsSync(chromiumZipPath) ||
+  fs.existsSync(firefoxZipPath);
+
+if (requireDist || hasAnyDist) {
+  // Chromium manifest validation
+  try {
+    const cm = JSON.parse(fs.readFileSync(chromiumManifestPath, 'utf8'));
+    if (cm.manifest_version === 3) pass('dist/chromium/manifest.json is MV3');
+    else fail(`dist/chromium manifest_version expected 3, got ${cm.manifest_version}`);
+
+    const cBg = cm.background || {};
+    if (cBg.service_worker === 'background/service-worker.js' && !('scripts' in cBg)) {
+      pass('dist/chromium uses background.service_worker only');
+    } else {
+      fail(`dist/chromium invalid background config: ${JSON.stringify(cBg)}`);
+    }
+
+    if (!('browser_specific_settings' in cm)) {
+      pass('dist/chromium omits browser_specific_settings');
+    } else {
+      fail('dist/chromium must not contain browser_specific_settings');
+    }
+  } catch (err) {
+    fail(`dist/chromium/manifest.json check failed: ${err.message}`);
+  }
+
+  // Firefox manifest validation
+  try {
+    const fm = JSON.parse(fs.readFileSync(firefoxManifestPath, 'utf8'));
+    if (fm.manifest_version === 3) pass('dist/firefox/manifest.json is MV3');
+    else fail(`dist/firefox manifest_version expected 3, got ${fm.manifest_version}`);
+
+    const fBg = fm.background || {};
+    if (Array.isArray(fBg.scripts) && fBg.scripts.includes('background/service-worker.js') && !('service_worker' in fBg)) {
+      pass(`dist/firefox uses background.scripts only (${fBg.scripts.join(', ')})`);
+    } else {
+      fail(`dist/firefox invalid background config: ${JSON.stringify(fBg)}`);
+    }
+
+    for (const scriptRel of fBg.scripts || []) {
+      if (!fs.existsSync(path.join(ROOT, 'dist/firefox', scriptRel))) {
+        fail(`dist/firefox missing background script: ${scriptRel}`);
+      }
+    }
+
+    const gecko = fm.browser_specific_settings && fm.browser_specific_settings.gecko;
+    if (gecko && typeof gecko.id === 'string' && gecko.id.includes('@')) {
+      pass(`dist/firefox gecko.id valid: ${gecko.id}`);
+    } else {
+      fail('dist/firefox missing valid browser_specific_settings.gecko.id');
+    }
+
+    const requiredData =
+      gecko &&
+      gecko.data_collection_permissions &&
+      Array.isArray(gecko.data_collection_permissions.required)
+        ? gecko.data_collection_permissions.required
+        : [];
+    if (requiredData.includes('none')) {
+      pass('dist/firefox data_collection_permissions.required includes "none"');
+    } else {
+      fail('dist/firefox missing data_collection_permissions.required: ["none"]');
+    }
+
+    const geckoAndroid = fm.browser_specific_settings && fm.browser_specific_settings.gecko_android;
+    if (geckoAndroid && geckoAndroid.strict_min_version) {
+      pass(`dist/firefox gecko_android.strict_min_version set: ${geckoAndroid.strict_min_version}`);
+    } else {
+      warn('dist/firefox gecko_android.strict_min_version not set');
+    }
+  } catch (err) {
+    fail(`dist/firefox/manifest.json check failed: ${err.message}`);
+  }
+
+  // ZIP archive root checks
+  for (const [label, zipPath] of [
+    ['NoirFlow-chromium.zip', chromiumZipPath],
+    ['NoirFlow-firefox.zip', firefoxZipPath]
+  ]) {
+    try {
+      if (!fs.existsSync(zipPath)) {
+        fail(`Missing archive: ${path.relative(ROOT, zipPath)}`);
+        continue;
+      }
+      const entries = listZipEntries(zipPath);
+      if (entries.includes('manifest.json') && !entries.some((e) => e.endsWith('/manifest.json') && e !== 'manifest.json')) {
+        pass(`${label} contains manifest.json at archive root (${entries.length} entries)`);
+      } else {
+        fail(`${label} does not have manifest.json solely at archive root`);
+      }
+    } catch (err) {
+      fail(`${label} archive validation failed: ${err.message}`);
+    }
+  }
+} else {
+  warn('dist/chromium and dist/firefox not built yet (run node scripts/build-browsers.mjs; use --require-dist in CI)');
+}
+
 console.log('\n================================================');
 console.log(`Passed: ${passed} | Failed: ${failed} | Warnings: ${warnings.length}`);
 console.log('================================================\n');

@@ -5,6 +5,10 @@
 (function () {
   'use strict';
 
+  if (typeof globalThis !== 'undefined' && !globalThis.browser && globalThis.chrome) {
+    globalThis.browser = globalThis.chrome;
+  }
+
   const Config = window.NoirFlowConfig;
   const I18n = window.NoirFlowI18n;
   const api = Config.getApi();
@@ -108,7 +112,7 @@
   }
 
   function renderSwatches(activeThemeId) {
-    els.themeSwatches.innerHTML = '';
+    els.themeSwatches.replaceChildren();
     for (const theme of getThemeList()) {
       const btn = document.createElement('button');
       btn.type = 'button';

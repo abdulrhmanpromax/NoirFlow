@@ -13,6 +13,10 @@ try {
   // Already loaded or module environment
 }
 
+if (typeof globalThis !== 'undefined' && !globalThis.browser && globalThis.chrome) {
+  globalThis.browser = globalThis.chrome;
+}
+
 const Config = globalThis.NoirFlowConfig;
 const api = Config && Config.getApi();
 
@@ -184,18 +188,22 @@ if (api && api.runtime) {
     api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       if (!message || typeof message !== 'object' || !Config) return false;
       if (message.type === 'NOIRFLOW_REFRESH_BADGE') {
-        safeTabsQuery({ active: true, currentWindow: true }).then((tabs) => {
-          if (tabs[0]) updateToolbarForTab(tabs[0]);
-          sendResponse({ ok: true });
-        });
+        safeTabsQuery({ active: true, currentWindow: true })
+          .then((tabs) => (tabs[0] ? updateToolbarForTab(tabs[0]) : undefined))
+          .then(() => sendResponse({ ok: true }))
+          .catch(() => sendResponse({ ok: false }));
         return true;
       }
       if (message.type === 'NOIRFLOW_TOGGLE_ACTIVE_SITE') {
-        toggleActiveSite().then(() => sendResponse({ ok: true }));
+        toggleActiveSite()
+          .then(() => sendResponse({ ok: true }))
+          .catch(() => sendResponse({ ok: false }));
         return true;
       }
       if (message.type === 'NOIRFLOW_BROADCAST_STATE' && message.state) {
-        broadcastStateToTabs(message.state).then(() => sendResponse({ ok: true }));
+        broadcastStateToTabs(message.state)
+          .then(() => sendResponse({ ok: true }))
+          .catch(() => sendResponse({ ok: false }));
         return true;
       }
       return false;
@@ -217,7 +225,15 @@ if (api && api.tabs) {
       if (!api.tabs.get) return;
       try {
         const res = api.tabs.get(activeInfo.tabId);
-        const tab = res && typeof res.then === 'function' ? await res : await new Promise((r) => api.tabs.get(activeInfo.tabId, r));
+        const tab =
+          res && typeof res.then === 'function'
+            ? await res
+            : await new Promise((resolve) => {
+                api.tabs.get(activeInfo.tabId, (found) => {
+                  if (api.runtime && api.runtime.lastError) resolve(null);
+                  else resolve(found || null);
+                });
+              });
         if (tab) updateToolbarForTab(tab);
       } catch (_err) {
         // Ignore closed tabs
