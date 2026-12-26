@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>NoirFlow</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popover">
+    <header class="pop-header">
+      <div class="brand-group">
+        <img src="../icons/icon-48.png" alt="NoirFlow" class="brand-icon" width="28" height="28">
+        <div class="brand-meta">
+          <div class="site-host" id="siteHost">NoirFlow</div>
+          <div class="status-pill" id="statusPill" data-state="paused">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Paused</span>
+          </div>
+        </div>
+      </div>
+
+      <label class="switch" data-i18n-aria-label="popup.toggleSite">
+        <input type="checkbox" id="siteToggle" role="switch">
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+      </label>
+    </header>
+
+    <section class="notice-card" id="noticeCard" hidden>
+      <p id="noticeText"></p>
+    </section>
+
+    <main class="controls-stack" id="controlsStack">
+      <section class="control-group">
+        <div class="group-label" data-i18n="popup.siteMode">Site Behavior</div>
+        <div class="segmented" id="siteModeControl" role="radiogroup">
+          <button type="button" class="seg-btn" data-mode="follow" data-i18n="popup.followGlobal">Auto</button>
+          <button type="button" class="seg-btn" data-mode="on" data-i18n="popup.alwaysOn">On</button>
+          <button type="button" class="seg-btn" data-mode="off" data-i18n="popup.alwaysOff">Off</button>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <div class="group-label-row">
+          <span class="group-label" data-i18n="popup.theme">Theme</span>
+          <span class="active-theme-name" id="activeThemeName">Noir Charcoal</span>
+        </div>
+        <div class="swatches" id="themeSwatches" role="radiogroup"></div>
+      </section>
+
+      <section class="control-group">
+        <div class="group-label" data-i18n="popup.engine">Rendering Engine</div>
+        <div class="segmented" id="engineControl" role="radiogroup">
+          <button type="button" class="seg-btn" data-engine="dynamic" data-i18n="popup.engineDynamic">Smart Dynamic</button>
+          <button type="button" class="seg-btn" data-engine="filter" data-i18n="popup.engineFilter">Safe Filter</button>
+        </div>
+      </section>
+
+      <section class="control-group sliders-card">
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="dimSlider" data-i18n="popup.imageDimming">Image Dimming</label>
+            <span class="slider-val" id="dimVal">92%</span>
+          </div>
+          <input type="range" id="dimSlider" min="50" max="100" step="1" value="92">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="contrastSlider" data-i18n="popup.contrast">Contrast</label>
+            <span class="slider-val" id="contrastVal">100%</span>
+          </div>
+          <input type="range" id="contrastSlider" min="80" max="130" step="1" value="100">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="brightnessSlider" data-i18n="popup.brightness">Brightness</label>
+            <span class="slider-val" id="brightnessVal">100%</span>
+          </div>
+          <input type="range" id="brightnessSlider" min="80" max="120" step="1" value="100">
+        </div>
+      </section>
+
+      <section class="control-group toggle-row-card" id="forceRow">
+        <label class="inline-toggle" for="forceDarkToggle">
+          <span data-i18n="popup.forceDark">Force Dark (Override Native)</span>
+          <span class="switch switch-sm">
+            <input type="checkbox" id="forceDarkToggle" role="switch">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </span>
+        </label>
+      </section>
+    </main>
+
+    <footer class="pop-footer">
+      <div class="footer-actions">
+        <button type="button" class="ghost-btn" id="resetSiteBtn" data-i18n="popup.resetSite">Reset This Site</button>
+        <button type="button" class="icon-pill-btn" id="langBtn" title="Switch language">AR</button>
+        <button type="button" class="primary-pill-btn" id="openSettingsBtn" data-i18n="popup.openSettings">Settings</button>
+      </div>
+      <div class="shortcut-bar">
+        <span data-i18n="popup.shortcutHint">Toggle site:</span>
+        <kbd>⌥⇧D</kbd>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

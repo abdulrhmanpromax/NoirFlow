@@ -1,0 +1,30 @@
+{
+  "appName": "NoirFlow",
+  "shortName": "NoirFlow",
+  "bundleId": "com.noirflow.safari",
+  "extensionBundleId": "com.noirflow.safari.extension",
+  "version": "1.0.0",
+  "buildNumber": "1",
+  "minMacOS": "13.0",
+  "minSafari": "16.0",
+  "shortcut": {
+    "default": "Alt+Shift+D",
+    "mac": "Alt+Shift+D"
+  },
+  "defaultLocale": "auto",
+  "author": "NoirFlow Engineering",
+  "defaultSettings": {
+    "globalMode": "auto",
+    "activeThemeId": "charcoal",
+    "engine": "dynamic",
+    "imageDimming": 92,
+    "brightenOnHover": true,
+    "contrast": 100,
+    "brightness": 100,
+    "scheduleStart": "20:00",
+    "scheduleEnd": "07:00",
+    "language": "auto",
+    "respectNativeDark": true,
+    "rescueLogos": true
+  }
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>NoirFlow Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../icons/icon-96.png" alt="NoirFlow" width="36" height="36" class="sidebar-icon">
+        <div>
+          <div class="brand-title">NoirFlow</div>
+          <div class="brand-sub" data-i18n="tagline">Adaptive Dark Mode for Safari</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="nav-item is-active" data-tab="general">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span data-i18n="options.nav.general">General</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="themes">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span data-i18n="options.nav.themes">Themes</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="sites">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span data-i18n="options.nav.sites">Websites</span>
+          <span class="nav-count" id="sitesCountBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="data">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span data-i18n="options.nav.data">Import / Export</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="privacy-pill" data-i18n="options.data.privacyNote">Privacy First: Zero network requests, zero telemetry, zero external dependencies.</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1 data-i18n="options.title">NoirFlow Settings</h1>
+          <p data-i18n="options.subtitle">Manage global behavior, custom themes, schedules, and per-site rules.</p>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </header>
+
+      <!-- TAB: GENERAL -->
+      <section class="tab-panel is-active" data-panel="general">
+        <div class="card">
+          <h2 data-i18n="options.general.heading">Global Controls</h2>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.operatingMode">Operating Mode</div>
+              <div class="setting-desc" data-i18n="options.general.operatingModeDesc">Choose when NoirFlow activates across websites by default.</div>
+            </div>
+            <select id="globalModeSelect" class="mac-select">
+              <option value="auto" data-i18n="options.general.modeAuto">Auto (System Appearance)</option>
+              <option value="on" data-i18n="options.general.modeOn">Always On</option>
+              <option value="off" data-i18n="options.general.modeOff">Always Off</option>
+              <option value="scheduled" data-i18n="options.general.modeScheduled">Scheduled</option>
+            </select>
+          </div>
+
+          <div class="setting-row schedule-row" id="scheduleRow" hidden>
+            <div class="time-pair">
+              <label>
+                <span data-i18n="options.general.scheduleStart">Start Time</span>
+                <input type="time" id="scheduleStart" class="mac-input" value="20:00">
+              </label>
+              <label>
+                <span data-i18n="options.general.scheduleEnd">End Time</span>
+                <input type="time" id="scheduleEnd" class="mac-input" value="07:00">
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.defaultTheme">Default Theme</div>
+            </div>
+            <select id="defaultThemeSelect" class="mac-select">
+              <option value="charcoal" data-i18n="themes.charcoal">Noir Charcoal</option>
+              <option value="oled" data-i18n="themes.oled">Pure Black</option>
+              <option value="midnight" data-i18n="themes.midnight">Midnight Dim</option>
+              <option value="sepia" data-i18n="themes.sepia">Warm Sepia</option>
+              <option value="custom" data-i18n="themes.custom">Custom</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.defaultEngine">Default Engine</div>
+              <div class="setting-desc" id="engineDescText" data-i18n="options.general.engineDynamicDesc">Semantic stylesheet &amp; DOM elevation engine with WCAG AA contrast and media protection.</div>
+            </div>
+            <select id="defaultEngineSelect" class="mac-select">
+              <option value="dynamic" data-i18n="popup.engineDynamic">Smart Dynamic</option>
+              <option value="filter" data-i18n="popup.engineFilter">Safe Filter</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.language">Interface Language</div>
+            </div>
+            <select id="languageSelect" class="mac-select">
+              <option value="auto" data-i18n="options.general.langAuto">Automatic (System)</option>
+              <option value="en" data-i18n="options.general.langEn">English (LTR)</option>
+              <option value="ar" data-i18n="options.general.langAr">العربية (RTL)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.respectNative">Auto-detect native dark mode</div>
+              <div class="setting-desc" data-i18n="options.general.respectNativeDesc">Automatically stand down on sites that already ship a dark theme (unless forced per site).</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="respectNativeToggle" role="switch">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.rescueLogos">Rescue dark logos &amp; monochrome icons</div>
+              <div class="setting-desc" data-i18n="options.general.rescueLogosDesc">Automatically boosts dark transparent PNG logos and monochrome SVGs in headers.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rescueLogosToggle" role="switch">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.brightenOnHover">Brighten images on hover</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="brightenHoverToggle" role="switch">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.imageDimming">Global Image Dimming</div>
+            </div>
+            <div class="range-control">
+              <input type="range" id="globalDimSlider" min="50" max="100" step="1" value="92">
+              <span class="range-val" id="globalDimVal">92%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.contrast">Global Contrast</div>
+            </div>
+            <div class="range-control">
+              <input type="range" id="globalContrastSlider" min="80" max="130" step="1" value="100">
+              <span class="range-val" id="globalContrastVal">100%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.brightness">Global Brightness</div>
+            </div>
+            <div class="range-control">
+              <input type="range" id="globalBrightnessSlider" min="80" max="120" step="1" value="100">
+              <span class="range-val" id="globalBrightnessVal">100%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title" data-i18n="options.general.shortcut">Keyboard Shortcut</div>
+              <div class="setting-desc" data-i18n="options.general.shortcutDesc">Press this shortcut in Safari to toggle dark mode for the active website.</div>
+            </div>
+            <kbd class="kbd-badge">Alt + Shift + D (⌥⇧D)</kbd>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: THEMES -->
+      <section class="tab-panel" data-panel="themes">
+        <div class="card">
+          <h2 data-i18n="options.themeEditor.heading">Custom Theme Editor</h2>
+          <p class="card-desc" data-i18n="options.themeEditor.desc">Design your own dark palette with live contrast preview.</p>
+
+          <div class="theme-grid">
+            <div class="color-controls">
+              <label class="color-field">
+                <span data-i18n="options.themeEditor.background">Background</span>
+                <div class="color-pair">
+                  <input type="color" id="customBgPicker" value="#14161B">
+                  <input type="text" id="customBgHex" class="mac-input mono" value="#14161B" maxlength="7">
+                </div>
+              </label>
+
+              <label class="color-field">
+                <span data-i18n="options.themeEditor.surface">Surface</span>
+                <div class="color-pair">
+                  <input type="color" id="customSurfacePicker" value="#1F232B">
+                  <input type="text" id="customSurfaceHex" class="mac-input mono" value="#1F232B" maxlength="7">
+                </div>
+              </label>
+
+              <label class="color-field">
+                <span data-i18n="options.themeEditor.text">Primary Text</span>
+                <div class="color-pair">
+                  <input type="color" id="customTextPicker" value="#ECEFF4">
+                  <input type="text" id="customTextHex" class="mac-input mono" value="#ECEFF4" maxlength="7">
+                </div>
+              </label>
+
+              <label class="color-field">
+                <span data-i18n="options.themeEditor.accent">Accent</span>
+                <div class="color-pair">
+                  <input type="color" id="customAccentPicker" value="#88C0D0">
+                  <input type="text" id="customAccentHex" class="mac-input mono" value="#88C0D0" maxlength="7">
+                </div>
+              </label>
+
+              <div class="contrast-readout">
+                <span data-i18n="options.themeEditor.contrastRatio">Text Contrast</span>
+                <strong id="contrastRatioNum">14.2:1</strong>
+                <span class="badge badge-pass" id="contrastBadge" data-i18n="options.themeEditor.wcagPass">WCAG AA Pass</span>
+              </div>
+
+              <button type="button" class="btn-primary" id="saveCustomThemeBtn" data-i18n="options.themeEditor.saveCustom">Save &amp; Activate Custom Theme</button>
+            </div>
+
+            <div class="preview-canvas" id="previewCanvas">
+              <div class="preview-card" id="previewCard">
+                <h3 id="previewTitle" data-i18n="options.themeEditor.previewTitle">Article Preview</h3>
+                <p id="previewBody" data-i18n="options.themeEditor.previewBody">This is how body text, links, and elevated cards will appear across websites.</p>
+                <div class="preview-actions">
+                  <a href="#preview" id="previewLink" data-i18n="options.themeEditor.previewLink">Read documentation</a>
+                  <button type="button" id="previewButton" data-i18n="options.themeEditor.previewButton">Primary Action</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: WEBSITES -->
+      <section class="tab-panel" data-panel="sites">
+        <div class="card">
+          <h2 data-i18n="options.sites.heading">Per-Website Rules</h2>
+          <p class="card-desc" data-i18n="options.sites.desc">Search, edit, or remove customizations saved for individual hostnames.</p>
+
+          <div class="sites-toolbar">
+            <input type="search" id="siteSearchInput" class="mac-input flex-1" data-i18n-placeholder="options.sites.searchPlaceholder" placeholder="Search hostname (e.g. github.com)…">
+            <form id="addSiteForm" class="add-site-form">
+              <input type="text" id="addSiteInput" class="mac-input" data-i18n-placeholder="options.sites.addPlaceholder" placeholder="Add hostname (e.g. example.com)">
+              <button type="submit" class="btn-primary" data-i18n="options.sites.addBtn">Add Site</button>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table class="sites-table">
+              <thead>
+                <tr>
+                  <th data-i18n="options.sites.colHost">Website</th>
+                  <th data-i18n="options.sites.colMode">Mode</th>
+                  <th data-i18n="options.sites.colTheme">Theme</th>
+                  <th data-i18n="options.sites.colEngine">Engine</th>
+                  <th data-i18n="options.sites.colOptions">Adjustments</th>
+                  <th data-i18n="options.sites.colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sitesTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="sitesEmptyState" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: IMPORT / EXPORT -->
+      <section class="tab-panel" data-panel="data">
+        <div class="card">
+          <h2 data-i18n="options.data.heading">Backup &amp; Restore</h2>
+          <p class="card-desc" data-i18n="options.data.desc">All NoirFlow settings stay 100% on your Mac. Export or import rules as JSON anytime.</p>
+
+          <div class="data-actions">
+            <button type="button" class="btn-primary" id="exportBtn" data-i18n="options.data.exportBtn">Export Settings (JSON)</button>
+            <button type="button" class="btn-secondary" id="importBtn" data-i18n="options.data.importBtn">Import Settings (JSON)</button>
+            <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+            <button type="button" class="btn-danger" id="resetAllBtn" data-i18n="options.data.resetAllBtn">Reset All Settings</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../content/color-math.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
