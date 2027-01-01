@@ -13,6 +13,12 @@
 [![Downloads](https://img.shields.io/github/downloads/abdulrhmanpromax/NoirFlow/total?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abdulrhmanpromax/NoirFlow/releases)
 [![License](https://img.shields.io/github/license/abdulrhmanpromax/NoirFlow?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
 
+
+### صفحة المشروع · Project page
+
+[![Website](https://img.shields.io/badge/Website-abdulrhmanpromax.github.io-0f172a?style=for-the-badge&logo=googlechrome&logoColor=white)](https://abdulrhmanpromax.github.io/apps/noirflow/)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox%20Add--ons-Install-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/noirflow/)
+
 <img src="https://raw.githubusercontent.com/abdulrhmanpromax/NoirFlow/main/store-assets/promo-large-1400x560.png" width="100%" alt="NoirFlow — adaptive dark mode">
 
 ### Install now · ثبّت الآن
