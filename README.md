@@ -1,9 +1,39 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/abdulrhmanpromax/NoirFlow/main/extension/icons/icon-128.png" width="104" alt="NoirFlow icon">
+
 # NoirFlow
+
+**Zero-flash adaptive dark mode for every browser** · **الوضع الليلي التكيفي بدون وميض لكل المتصفحات**
+
+[![Firefox Add-on](https://img.shields.io/amo/v/noirflow?style=for-the-badge&logo=firefoxbrowser&logoColor=white&label=Firefox%20Add-on)](https://addons.mozilla.org/firefox/addon/noirflow/)
+[![Users](https://img.shields.io/amo/users/noirflow?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/noirflow/)
+[![Rating](https://img.shields.io/amo/stars/noirflow?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/noirflow/)
+[![Release](https://img.shields.io/github/v/release/abdulrhmanpromax/NoirFlow?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abdulrhmanpromax/NoirFlow/releases)
+[![Downloads](https://img.shields.io/github/downloads/abdulrhmanpromax/NoirFlow/total?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abdulrhmanpromax/NoirFlow/releases)
+[![License](https://img.shields.io/github/license/abdulrhmanpromax/NoirFlow?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
+
+<img src="https://raw.githubusercontent.com/abdulrhmanpromax/NoirFlow/main/store-assets/promo-large-1400x560.png" width="100%" alt="NoirFlow — adaptive dark mode">
+
+### Install now · ثبّت الآن
+
+[![Get it for Firefox](https://img.shields.io/badge/Get%20it%20for-Firefox-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/noirflow/)
+[![Chrome .zip](https://img.shields.io/badge/Chrome%20%C2%B7%20Edge%20%C2%B7%20Brave-Download%20.zip-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-chromium.zip)
+[![Safari .zip](https://img.shields.io/badge/Safari%20macOS-Download%20.zip-000000?style=for-the-badge&logo=safari&logoColor=white)](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-macOS.zip)
+[![Firefox .zip](https://img.shields.io/badge/Firefox%20(manual)-Download%20.zip-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-firefox.zip)
+
+<sub>**v1.0.0** · reviewed and signed by Mozilla · Firefox Desktop 140+ / Android 142+ · English + العربية · MIT</sub>
+
+</div>
+
+> **Firefox:** the add-on is published on Mozilla Add-ons — press **Add to Firefox** and it installs permanently in one click.
+> **فايرفوكس:** الإضافة منشورة في متجر موزيلا — اضغط **Add to Firefox** وتُثبَّت نهائياً بضغطة واحدة.
 
 ## Direct Downloads / التحميل المباشر
 
 | Browser / المتصفح | Download / الرابط المباشر | Quick Install / التثبيت السريع |
 | :--- | :--- | :--- |
+| **Firefox Add-ons (signed, recommended)** | [addons.mozilla.org/firefox/addon/noirflow](https://addons.mozilla.org/firefox/addon/noirflow/) | **Add to Firefox** → permanent one-click install |
 | **Chrome, Dia, Edge, Brave, Opera, Vivaldi** | [NoirFlow-chromium.zip](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-chromium.zip) | Unzip → `chrome://extensions` → Developer mode → **Load unpacked** |
 | **Firefox (Desktop 140+ / Android 142+)** | [NoirFlow-firefox.zip](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-firefox.zip) | Unzip → `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → `manifest.json` |
 | **Safari (macOS)** | [NoirFlow-macOS.zip](https://github.com/abdulrhmanpromax/NoirFlow/releases/latest/download/NoirFlow-macOS.zip) | Unzip → move to `/Applications/` → `xattr -cr /Applications/NoirFlow.app` → Allow Unsigned Extensions |
